@@ -709,6 +709,7 @@ const DEFAULT_VUE = window.innerWidth <= 580 ? 'list' : 'cal';
     if (!c.lieu.trim()) errors.lieu = 'Lieu obligatoire';
     if (c.formats.length === 0) errors.formats = 'Au moins un format obligatoire';
     if (c.titre.length > 25) errors.titre = 'Nom trop long (25 caractères max)';
+    if (!c.id && S.createInscription && !S.createPseudo.trim()) errors.pseudo = 'Pseudo obligatoire pour t\'inscrire';
     if (Object.keys(errors).length > 0) { S.errors = errors; render(); return; }
     S.errors = {};
     let newCourseId = null;
@@ -1049,7 +1050,8 @@ const DEFAULT_VUE = window.innerWidth <= 580 ? 'list' : 'cal';
           M'inscrire à cette course
         </label>
         ${S.createInscription ? `
-          <input type="text" placeholder="Ton pseudo *" maxlength="30" value="${esc(S.createPseudo)}" oninput="S.createPseudo=this.value" style="width:100%;border:1px solid #e5e5e0;border-radius:8px;padding:7px 10px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a1a;margin-bottom:8px"/>
+          <input type="text" class="${S.errors && S.errors.pseudo ? 'field-error' : ''}" placeholder="Ton pseudo *" maxlength="30" value="${esc(S.createPseudo)}" oninput="S.createPseudo=this.value" style="width:100%;border:1px solid #e5e5e0;border-radius:8px;padding:7px 10px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a1a;margin-bottom:8px"/>
+          ${S.errors && S.errors.pseudo ? `<span class="error-msg">${S.errors.pseudo}</span>` : ''}
           <p style="font-size:11px;color:#aaa;margin-bottom:6px">Sélectionne tes formats</p>
           <div class="fmt-row">
             ${c.formats.map(f => `<button class="fb${S.createFmts.includes(f) ? ' on' : ''}" onclick="S.createFmts.includes('${f.replace(/'/g, "\\'")}') ? S.createFmts=S.createFmts.filter(x=>x!=='${f.replace(/'/g, "\\'")}') : S.createFmts.push('${f.replace(/'/g, "\\'")}');render()">${f}</button>`).join('')}
